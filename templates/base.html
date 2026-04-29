@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Threadline{% block title_suffix %} — Messages{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <h1><a class="site-title" href="{{ url_for('index') }}">Threadline</a></h1>
+      <nav>
+        <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Feed</a>
+        {% if session.username %}
+          <a href="{{ url_for('create_message') }}">New Message</a>
+          <a href="{{ url_for('logout') }}">Log Out</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Log In</a>
+          <a href="{{ url_for('create_user') }}">Sign Up</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrapper">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flash-list">
+          {% for category, message in messages %}
+            <li class="flash {{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <div class="wrapper">
+      &copy; 2025 Threadline
+    </div>
+  </footer>
+
+</body>
+</html>

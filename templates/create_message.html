@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title_suffix %} — New Message{% endblock %}
+
+{% block content %}
+
+  <h2>New Message</h2>
+
+  <div class="form-card">
+    <form method="POST" action="{{ url_for('create_message') }}">
+      <div class="form-group">
+        <label for="text">Your Message</label>
+        <textarea id="text" name="text"
+                  placeholder="What's on your mind?" required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Post Message</button>
+    </form>
+  </div>
+
+{% endblock %}

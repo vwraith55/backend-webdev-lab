@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title_suffix %} — Feed{% endblock %}
+
+{% block content %}
+
+  <div class="hero-image-wrap">
+    <img src="{{ url_for('static', filename='images/hero.svg') }}" alt="Threadline hero banner" />
+  </div>
+
+  <h2>Message Feed</h2>
+
+  {% if messages %}
+    <div class="message-feed">
+      {% for msg in messages %}
+        <article class="message-card">
+          <p class="message-text">{{ msg.text }}</p>
+          <div class="message-meta">
+            <span class="meta-chip">
+              <span class="label">From</span>
+              <strong>{{ msg.username }}</strong>
+            </span>
+            <span class="meta-chip">
+              <span class="label">Age</span>
+              <strong>{{ msg.age }}</strong>
+            </span>
+            <span class="meta-chip">
+              <span class="label">Posted</span>
+              {{ msg.created_at }}
+            </span>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="feed-empty">No messages yet. Be the first to post!</p>
+  {% endif %}
+
+{% endblock %}

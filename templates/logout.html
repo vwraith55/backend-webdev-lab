@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title_suffix %} — Logged Out{% endblock %}
+
+{% block content %}
+
+  <h2>Logged Out</h2>
+
+  <div class="info-card">
+    <p>You have been successfully logged out. Come back any time.</p>
+    <a href="{{ url_for('login') }}" class="btn btn-primary">Log Back In</a>
+    &nbsp;
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Browse Feed</a>
+  </div>
+
+{% endblock %}
