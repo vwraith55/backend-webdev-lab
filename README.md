@@ -10,6 +10,7 @@ A simple Flask-based community messaging application built for the CS web develo
 
 ## Project Structure
 
+```
 backend-webdev-lab/
 ├── app.py              # Main Flask application
 ├── db_create.py        # Database creation & seeding script
@@ -21,12 +22,13 @@ backend-webdev-lab/
 │   └── images/
 │       └── hero.svg    # Hero banner image
 └── templates/
-├── base.html            # Base layout with nav
-├── index.html           # / — message feed
-├── login.html           # /login
-├── logout.html          # /logout
-├── create_message.html  # /create_message
-└── create_user.html     # /create_user
+    ├── base.html            # Base layout with nav
+    ├── index.html           # / — message feed
+    ├── login.html           # /login
+    ├── logout.html          # /logout
+    ├── create_message.html  # /create_message
+    └── create_user.html     # /create_user
+```
 
 ## Setup & Running
 
